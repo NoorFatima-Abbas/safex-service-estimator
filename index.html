@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeX — Service Comparison &amp; Pricing Estimator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAV BAR ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">SafeX</a>
+    <nav class="nav-links">
+      <a href="#compare">Compare</a>
+      <a href="#calculator">Estimator</a>
+      <a href="#quote">Request a quote</a>
+    </nav>
+    <a href="#calculator" class="btn nav-cta">Build my estimate</a>
+  </div>
+</header>
+
+<!-- ============ HERO BANNER ============ -->
+<section class="hero" id="top">
+  <h1>Know what SafeX costs before the first call.</h1>
+  <p>Compare our five service lines across three tiers, then adjust the scope yourself to get a ballpark price and timeline — no sales call required to get started.</p>
+  <div class="hero-actions">
+    <a href="#compare" class="btn">Compare services</a>
+    <a href="#calculator" class="btn btn-outline">Open the estimator</a>
+  </div>
+</section>
+
+<!-- ============ COMPARISON TABLE ============ -->
+<section class="section" id="compare">
+  <p class="eyebrow">01 — Compare</p>
+  <h2>Five service lines, three tiers each</h2>
+  <p>Pick a service to see how Basic, Standard and Premium scope out. Standard is our most-booked tier.</p>
+
+  <div class="service-tabs" id="serviceTabs">
+    <!-- JS injects one button per service -->
+  </div>
+
+  <div class="compare-table-wrap">
+    <table class="compare-table" id="compareTable">
+      <thead>
+        <tr id="compareTableHead"></tr>
+      </thead>
+      <tbody id="compareTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="section section-dark" id="calculator">
+  <p class="eyebrow eyebrow-light">02 — Estimate</p>
+  <h2 class="light">Configure the scope, watch the number move</h2>
+  <p class="light">Pick a service, a tier, and adjust the scope. Nothing here is billed — this is a planning estimate.</p>
+
+  <div class="calc-grid">
+
+    <!-- LEFT: CONTROLS -->
+    <div class="calc-controls">
+
+      <div class="control-block">
+        <label class="control-label" for="calcService">Service line</label>
+        <select id="calcService" class="select"></select>
+      </div>
+
+      <div class="control-block">
+        <span class="control-label">Tier</span>
+        <div class="tier-toggle" id="calcTierToggle" role="radiogroup" aria-label="Select tier"></div>
+      </div>
+
+      <div class="control-block">
+        <div class="slider-head">
+          <label class="control-label" for="calcSlider" id="calcSliderLabel">Scope</label>
+          <span class="slider-value" id="calcSliderValue">0</span>
+        </div>
+        <input type="range" id="calcSlider" class="slider" min="0" max="10" step="1" value="0">
+        <div class="slider-scale">
+          <span id="calcSliderMinLabel">0</span>
+          <span id="calcSliderMaxLabel">10</span>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <span class="control-label">Add-ons</span>
+        <div class="addon-list" id="calcAddons"></div>
+      </div>
+
+      <div class="control-block rush-block">
+        <label class="rush-toggle">
+          <input type="checkbox" id="calcRush">
+          <span class="rush-switch" aria-hidden="true"></span>
+          <span class="rush-copy">
+            <strong>Rush delivery</strong>
+            <small>+25% cost, ~30% faster timeline</small>
+          </span>
+        </label>
+      </div>
+
+      <button class="btn btn-text" id="resetCalc" type="button">Reset to Standard defaults</button>
+    </div>
+
+    <!-- RIGHT: LIVE RESULT -->
+    <div class="calc-result">
+      <div class="result-card" id="resultCard">
+        <div class="scan-sweep" id="scanSweep" aria-hidden="true"></div>
+
+        <p class="result-label">Estimated investment range</p>
+        <p class="result-price">
+          <span id="priceLow">$0</span><span class="price-sep">–</span><span id="priceHigh">$0</span>
+        </p>
+
+        <div class="result-row">
+          <div>
+            <p class="result-sublabel">Estimated timeline</p>
+            <p class="result-sub-value" id="timelineValue">0–0 weeks</p>
+          </div>
+          <div>
+            <p class="result-sublabel">Tier</p>
+            <p class="result-sub-value" id="resultTier">Standard</p>
+          </div>
+        </div>
+
+        <div class="result-breakdown">
+          <p class="breakdown-title">What's driving this number</p>
+          <ul id="breakdownList"></ul>
+        </div>
+      </div>
+
+      <p class="result-disclaimer">This is a planning estimate, not a quote — final pricing depends on discovery.</p>
+
+      <div class="share-row">
+        <button class="btn btn-outline btn-small" id="copyLinkBtn" type="button">Copy shareable link</button>
+        <span class="copy-toast" id="copyToast">Link copied</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="section" id="quote">
+  <div class="quote-inner">
+    <div class="quote-copy">
+      <p class="eyebrow">03 — Next step</p>
+      <h2>Send this scope straight to our team</h2>
+      <p>We'll get your current selection — service, tier, and every option you've toggled — so the first real conversation starts from a scoped baseline.</p>
+      <ul class="quote-points">
+        <li>No account or payment info needed</li>
+        <li>A SafeX solutions lead replies within 1 business day</li>
+        <li>University and multi-year procurement requests welcome</li>
+      </ul>
+    </div>
+
+    <div class="quote-card">
+      <h3>Request a quote</h3>
+      <p class="quote-summary" id="quoteSummary">Web Development · Standard tier</p>
+
+      <form id="quoteForm" class="quote-form" novalidate>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="qName" name="name" placeholder="Jordan Lee" required>
+        </label>
+        <label class="field">
+          <span>Work / university email</span>
+          <input type="email" id="qEmail" name="email" placeholder="jordan@organization.edu" required>
+        </label>
+        <label class="field">
+          <span>Organization</span>
+          <input type="text" id="qOrg" name="org" placeholder="Organization or department">
+        </label>
+        <label class="field">
+          <span>Anything else we should know?</span>
+          <textarea id="qMessage" name="message" rows="3" placeholder="Timeline constraints, budget approvals, stakeholders..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-block">Email this to SafeX</button>
+        <p class="quote-fineprint">Opens your email client with the scope pre-filled — nothing is transmitted by this page itself.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>SafeX Service Comparison &amp; Pricing Estimator — sales enablement demo.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
